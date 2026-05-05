@@ -1,0 +1,42 @@
+# Task 2 Analysis
+
+## 1. Exact cause of ConcurrentModificationException
+
+ConcurrentModificationException occurs when a collection is modified structurally while it is being iterated using Iterator, enhanced for-loop, or stream iteration.
+
+Example:
+Removing or adding elements directly to ArrayList while looping through it.
+
+---
+
+## 2. Most likely code pattern at line 142
+
+```java
+for (Transaction t : transactions) {
+    if (condition) {
+        transactions.remove(t);
+    }
+}
+
+or
+
+Iterator<Transaction> it = transactions.iterator();
+while (it.hasNext()) {
+    Transaction t = it.next();
+    transactions.remove(t);
+}
+3. Minimal safe fix
+
+Use Iterator remove():
+
+Iterator<Transaction> it = transactions.iterator();
+
+while (it.hasNext()) {
+    Transaction t = it.next();
+
+    if (condition) {
+        it.remove();
+    }
+}
+
+---
